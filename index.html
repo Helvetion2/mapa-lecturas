@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Mapa de lecturas</title>
-<meta name="claude:search" content="Mapa del mundo interactivo para marcar de qué países se leyó un libro. Se elige amarillo o verde y se toca cada país para pintarlo; hay zoom, buscador, lista de países y contador. Mapa blanco sobre mar celeste. Reading map, mapamundi para colorear, scratch map.">
+<meta name="claude:search" content="Mapa del mundo interactivo para marcar de qué países se leyó un libro. El dueño pinta cada país de amarillo o verde y los demás ven el resultado; hay zoom, buscador, lista de países y contador. Mapa blanco sobre mar celeste. Reading map, mapamundi para colorear, scratch map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -37,7 +37,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </style>
 <main id="mapa">
 <svg id="svg" viewBox="0 0 2000 930" role="img" aria-label="Mapa del mundo. Los países también se pueden pintar desde la lista."><g id="capa"></g></svg>
-<div class="pin" id="pinceles" role="group" aria-label="Color para pintar">
+<div class="pin" id="pinceles" hidden role="group" aria-label="Color para pintar">
 <button data-c="y" aria-pressed="true"><i style="background:var(--y)"></i>Amarillo</button>
 <button data-c="g" aria-pressed="false"><i style="background:var(--g)"></i>Verde</button>
 </div>
@@ -80,17 +80,40 @@ h1{font-size:22px;line-height:1.1;font-weight:800;margin:0 0 10px}
 <div id="filtros" role="group" aria-label="Filtrar la lista"><button data-f="" aria-pressed="true">Todos</button><button data-f="y" aria-pressed="false">Amarillos</button><button data-f="g" aria-pressed="false">Verdes</button><button data-f="-" aria-pressed="false">Sin pintar</button></div>
 </header>
 <div id="lista"></div>
+<footer><span id="estado">Solo lectura</span><button id="entrar">Editar</button><button id="salir" hidden>Salir de edición</button></footer>
 </aside>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:4px 16px;font-size:14px;color:var(--soft)}
+footer button{border:0;background:none;min-height:44px;padding:0;font-weight:800;color:var(--ink);text-decoration:underline}
+.f .c:disabled{cursor:default}body.ver .f .c[aria-pressed=false]{visibility:hidden}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:22px;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto}
+dialog::backdrop{background:#0008}dialog h2{margin:0 0 8px;font-size:22px}dialog p,dialog ol{margin:0 0 12px}dialog ol{padding-left:22px}dialog a{color:inherit;font-weight:600}
+dialog input{width:100%;height:44px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);padding:0 12px}
+#error{color:light-dark(#b3261e,#ffb4ab)}
+.acc{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}.acc button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--soft);background:none;font-weight:600}.acc [type=submit]{background:var(--ink);color:var(--bg)}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="fclave">
+<h2 id="dt">Editar el mapa</h2>
+<p>Solo el dueño del mapa puede cambiarlo. Hace falta una clave de GitHub, una vez por dispositivo:</p>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Mapa+de+lecturas&target_name=Helvetion2&contents=write" target="_blank" rel="noopener">Abrí esta página de GitHub</a>.</li>
+<li>En “Repository access” elegí “Only select repositories” y marcá solo <b>mapa-lecturas</b>.</li>
+<li>En “Permissions”, “Contents” tiene que estar en “Read and write”.</li>
+<li>Generá la clave, copiala y pegala acá.</li></ol>
+<input id="clave" type="password" autocomplete="off" aria-label="Clave de GitHub" placeholder="github_pat_…" required>
+<p id="error" role="alert"></p>
+<p>Queda guardada solo en este navegador. No la uses en una computadora compartida.</p>
+<div class="acc"><button type="button" id="cancelar">Cancelar</button><button type="submit" id="ok">Empezar a editar</button></div>
+</form></dialog>
+<script src="d3.min.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),NOM={y:'amarillo',g:'verde'},KEY='mapa-lecturas';
+const $=i=>document.getElementById(i),NOM={y:'amarillo',g:'verde'},KEY='mapa-lecturas-copia',KP='mapa-lecturas-pendiente',KC='mapa-lecturas-clave',API='https://api.github.com/repos/Helvetion2/mapa-lecturas',RAMA='datos',ARCH='/contents/colores.json';
 const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hot=window.claude?.hot;
-let P=[],M={},color={},pincel='y',filtro='',deshacer=null,db=null,sinDb=false,k=1;
-const pend={},enVuelo={}; // cambios que todavía no se guardaron
-try{color=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(color))}catch{}};
+let P=[],M={},color={},pincel='y',filtro='',deshacer=null,k=1,clave='';
+let pend={}; // cambios que todavía no llegaron a GitHub
+try{color=JSON.parse(localStorage.getItem(KEY))||{};clave=localStorage.getItem(KC)||'';if(clave)pend=JSON.parse(localStorage.getItem(KP))||{}}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(color));localStorage.setItem(KP,JSON.stringify(pend))}catch{}};
 
 const aviso=(t,undo)=>{$('msg').textContent=t;$('deshacer').hidden=!undo};
 
@@ -112,24 +135,55 @@ function filtrar(){
   $('t0').hidden=!ver[0];$('t1').hidden=!ver[1];$('nada').hidden=ver[0]+ver[1]>0;
 }
 
-async function guardar(id){
-  if(!db||enVuelo[id])return;
-  enVuelo[id]=true;
-  try{while(id in pend){
-    const c=pend[id],d=db.doc('paises/'+id);
-    if(c)await d.set({color:c});else await d.delete();
-    if(pend[id]===c)delete pend[id];
-  }}catch(e){aviso('No se pudo guardar el último cambio. Probá de nuevo en un rato.')}
-  enVuelo[id]=false;
+// Los colores viven en colores.json, en la rama "datos" del repositorio.
+const pedir=(ruta,o={},c=clave)=>fetch(API+ruta,{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',...(c&&{Authorization:'Bearer '+c}),...o.headers}});
+const limpiar=o=>{const n={};for(const id in o||{})if((o[id]==='y'||o[id]==='g')&&M[id])n[id]=o[id];return n};
+const conPend=n=>{for(const id in pend)pend[id]?n[id]=pend[id]:delete n[id];return n};
+const estado=t=>$('estado').textContent=t;
+let timer,guardando=false;
+const programar=(ms=1200)=>{clearTimeout(timer);timer=setTimeout(guardar,ms)};
+async function leer(){
+  const r=await pedir(ARCH+'?ref='+RAMA);
+  if(!r.ok)throw Object.assign(Error('leer'),{status:r.status});
+  const j=await r.json();return {sha:j.sha,datos:limpiar(JSON.parse(atob(j.content.replace(/\s/g,''))))};
+}
+async function guardar(){
+  clearTimeout(timer);
+  if(guardando||!clave||!Object.keys(pend).length)return;
+  guardando=true;estado('Guardando…');const envio={...pend};
+  try{
+    for(let i=0;;i++){ // si otro dispositivo guardó en el medio, se relee y se reintenta
+      const {sha,datos}=await leer();
+      for(const id in envio)envio[id]?datos[id]=envio[id]:delete datos[id];
+      const r=await pedir(ARCH,{method:'PUT',keepalive:true,body:JSON.stringify({message:'Actualiza los colores',branch:RAMA,sha,content:btoa(JSON.stringify(datos,Object.keys(datos).sort(),1)+'\n')})});
+      if(r.ok)break;
+      if(r.status!==409||i>3)throw Object.assign(Error('guardar'),{status:r.status});
+      await new Promise(f=>setTimeout(f,400*(i+1)));
+    }
+    for(const id in envio)if(pend[id]===envio[id])delete pend[id];
+    local();estado('Guardado');guardando=false;
+    if(Object.keys(pend).length)programar();
+  }catch(e){
+    guardando=false;
+    if(e.status===401||e.status===403||e.status===404){estado('Sin guardar');aviso('GitHub no aceptó la clave: puede haber vencido. Salí de edición y poné una nueva.')}
+    else{estado('Sin guardar, reintentando…');programar(15000)}
+  }
+}
+function modo(){
+  const e=!!clave;document.body.classList.toggle('ver',!e);$('pinceles').hidden=!e;$('entrar').hidden=e;$('salir').hidden=!e;
+  for(const b of document.querySelectorAll('.f .c'))b.disabled=!e;
+  estado(e?'Edición activada':'Solo lectura');
+  aviso(e?'Elegí un color y tocá un país. Tocalo otra vez para borrarlo.':'Tocá un país para ver su nombre.');
 }
 function poner(id,c,undo=true){
+  if(!clave)return;
   const antes=color[id]||'';if(antes===c)return;
   if(c)color[id]=c;else delete color[id];
   pend[id]=c;local();vista(id);cuenta();if(filtro)filtrar();
   const n=M[id].p.n;
   deshacer=undo?[id,antes]:null;
   aviso(c?`${n}: ${NOM[c]}`:`${n}: sin color`,undo);
-  guardar(id);
+  estado('Guardando…');programar();
 }
 const tocar=(id,c)=>poner(id,color[id]===c?'':c);
 
@@ -169,12 +223,12 @@ function armar(datos){
   }
   g.append(puntos,textos);
   P.forEach(p=>vista(p.id));cuenta();filtrar();ro.observe($('svg'));svg.call(zoom).on('dblclick.zoom',null);
-  aviso('Elegí un color y tocá un país. Tocalo otra vez para borrarlo.');
+  modo();
 }
 const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?svg:svg.transition().duration(500);
 function ir(p){const z=p.s?14:Math.max(1.5,Math.min(9,500/p.w));suave().call(zoom.transform,d3.zoomIdentity.translate(1000,465).scale(z).translate(-p.x,-p.y));aviso(p.n+(color[p.id]?': '+NOM[color[p.id]]:': sin color'))}
 
-$('svg').addEventListener('click',e=>{const id=e.target.dataset?.id;if(id)tocar(id,pincel)});
+$('svg').addEventListener('click',e=>{const id=e.target.dataset?.id;if(!id)return;if(clave)tocar(id,pincel);else aviso(M[id].p.n+(color[id]?': '+NOM[color[id]]:': sin color'))});
 $('svg').addEventListener('pointermove',e=>{const m=M[e.target.dataset?.id],b=$('globo');b.hidden=!m||e.pointerType!=='mouse';if(b.hidden)return;b.textContent=m.p.n;const r=$('mapa').getBoundingClientRect(),x=e.clientX-r.left;b.style.left=Math.max(4,Math.min(x+14,r.width-b.offsetWidth-4))+'px';b.style.top=Math.max(4,e.clientY-r.top-34)+'px'});
 $('svg').addEventListener('pointerleave',()=>$('globo').hidden=true);
 const elegir=c=>{pincel=c;for(const b of $('pinceles').children)b.setAttribute('aria-pressed',b.dataset.c===c)};
@@ -187,19 +241,32 @@ $('menos').onclick=()=>suave().call(zoom.scaleBy,.5);
 $('todo').onclick=()=>suave().call(zoom.transform,d3.zoomIdentity);
 hot?.snapshot?.(()=>({q:$('buscar').value,pincel}));
 
-async function conectar(){
-  try{db=await window.claude?.use?.('db')||null}catch{db=null}
-  if(!db)return; // queda guardado en este navegador
-  db.collection('paises').onSnapshot(s=>{
-    if(s.metadata?.fromCache&&!s.docs.length)return;
-    const n={};for(const d of s.docs){const c=d.data()?.color;if((c==='y'||c==='g')&&M[d.id])n[d.id]=c}
-    for(const id in pend)pend[id]?n[id]=pend[id]:delete n[id];
-    const viejo=color;color=n;local();
-    for(const id of new Set([...Object.keys(viejo),...Object.keys(n)]))if(viejo[id]!==n[id])vista(id);
-    cuenta();filtrar();
-  },()=>aviso('No se pudieron cargar tus colores guardados. Recargá la página.'));
-  Object.keys(pend).forEach(guardar);
+async function actualizar(){
+  let n;
+  try{n=(await leer()).datos}
+  catch{try{const r=await fetch(`https://raw.githubusercontent.com/Helvetion2/mapa-lecturas/${RAMA}/colores.json`);if(!r.ok)throw 0;n=limpiar(await r.json())}
+  catch{aviso('No se pudieron cargar los colores guardados. Revisá la conexión y recargá.');return}}
+  const viejo=color;color=conPend(n);local();
+  for(const id of new Set([...Object.keys(viejo),...Object.keys(color)]))if(viejo[id]!==color[id])vista(id);
+  cuenta();filtrar();
 }
+async function conectar(){await actualizar();guardar()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)guardar();else if(P.length&&!guardando&&!Object.keys(pend).length)actualizar()});
+addEventListener('beforeunload',e=>{if(clave&&Object.keys(pend).length)e.preventDefault()});
+$('entrar').onclick=()=>{$('error').textContent='';$('dlg').showModal()};
+$('cancelar').onclick=()=>$('dlg').close();
+$('salir').onclick=()=>{
+  if(Object.keys(pend).length&&!$('salir').dataset.seguro){$('salir').dataset.seguro=1;aviso('Hay cambios sin guardar. Tocá “Salir de edición” otra vez para descartarlos.');return}
+  delete $('salir').dataset.seguro;clearTimeout(timer);clave='';pend={};deshacer=null;try{localStorage.removeItem(KC)}catch{}local();modo();actualizar()};
+$('fclave').onsubmit=async e=>{
+  e.preventDefault();const c=$('clave').value.trim();$('ok').disabled=true;$('error').textContent='';
+  try{ // prueba el permiso de escritura sin cambiar nada del mapa
+    const r=await pedir('/git/blobs',{method:'POST',body:JSON.stringify({content:'prueba',encoding:'utf-8'})},c);
+    if(r.ok){clave=c;try{localStorage.setItem(KC,c)}catch{}$('clave').value='';$('dlg').close();await actualizar();modo()}
+    else $('error').textContent=r.status===401?'GitHub no reconoce esa clave. Fijate que esté completa.':'Esa clave no puede escribir en mapa-lecturas. Revisá el repositorio elegido y el permiso “Contents”.';
+  }catch{$('error').textContent='No hay conexión con GitHub. Probá de nuevo.'}
+  $('ok').disabled=false;
+};
 const empezar=async d=>{
   if(d?.q)$('buscar').value=d.q;if(d?.pincel)elegir(d.pincel);
   try{const r=await fetch('paises.json');if(!r.ok)throw 0;armar(await r.json())}
