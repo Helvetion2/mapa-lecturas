@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Mis libros</title>
-<meta name="claude:search" content="Página de libros con dos pestañas: un mapa del mundo para marcar en amarillo o verde de qué países se leyó un libro, y un muro de post-its con citas subrayadas en el Kindle, con filtros por libro y buscador. Reading map, quote wall.">
+<meta name="claude:search" content="Página de libros con portada y dos secciones: un mapa del mundo para marcar en amarillo o verde de qué países se leyó un libro, y un tablero de post-its movibles y editables con citas subrayadas en el Kindle, con filtros por libro y buscador. Reading map, quote wall.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -21,8 +21,9 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:900px){#v-mapa{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav aria-label="Secciones"><b>Mis libros</b><a href="#mapa-v">Mapa</a><a href="#citas">Citas</a></nav>
-<div id="v-mapa">
+<nav aria-label="Secciones"><b>Mis libros</b><a href="#inicio">Inicio</a><a href="#citas">Citas</a><a href="#mapa">Mapa</a></nav>
+<main id="v-home"><h1>Mis libros</h1><p>La portada está en construcción.</p></main>
+<div id="v-mapa" hidden>
 <style>
 #mapa{position:relative;background:var(--sea);overflow:hidden}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;overflow:visible}
@@ -103,8 +104,8 @@ dialog input{width:100%;height:44px;border:1px solid var(--soft);border-radius:8
 .acc{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}.acc button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--soft);background:none;font-weight:600}.acc [type=submit]{background:var(--ink);color:var(--bg)}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><form id="fclave">
-<h2 id="dt">Editar el mapa</h2>
-<p>Solo el dueño del mapa puede cambiarlo. Hace falta una clave de GitHub, una vez por dispositivo:</p>
+<h2 id="dt">Editar la página</h2>
+<p>Solo el dueño de la página puede cambiarla. Hace falta una clave de GitHub, una vez por dispositivo:</p>
 <ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Mapa+de+lecturas&target_name=Helvetion2&contents=write" target="_blank" rel="noopener">Abrí esta página de GitHub</a>.</li>
 <li>En “Repository access” elegí “Only select repositories” y marcá solo <b>mapa-lecturas</b>.</li>
 <li>En “Permissions”, “Contents” tiene que estar en “Read and write”.</li>
@@ -114,6 +115,7 @@ dialog input{width:100%;height:44px;border:1px solid var(--soft);border-radius:8
 <p>Queda guardada solo en este navegador. No la uses en una computadora compartida.</p>
 <div class="acc"><button type="button" id="cancelar">Cancelar</button><button type="submit" id="ok">Empezar a editar</button></div>
 </form></dialog>
+
 <script src="d3.min.js"></script>
 <script>
 {
@@ -182,7 +184,7 @@ async function guardar(){
 function modo(){
   const e=!!clave;document.body.classList.toggle('ver',!e);$('pinceles').hidden=!e;$('entrar').hidden=e;$('salir').hidden=!e;
   for(const b of document.querySelectorAll('.f .c'))b.disabled=!e;
-  estado(e?'Edición activada':'Solo lectura');
+  estado(e?'Edición activada':'Solo lectura');dispatchEvent(new Event('modo'));
   aviso(e?'Elegí un color y tocá un país. Tocalo otra vez para borrarlo.':'Tocá un país para ver su nombre.');
 }
 function poner(id,c,undo=true){
