@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Mapa de lecturas</title>
-<meta name="claude:search" content="Mapa del mundo interactivo para marcar de qué países se leyó un libro. El dueño pinta cada país de amarillo o verde y los demás ven el resultado; hay zoom, buscador, lista de países y contador. Mapa blanco sobre mar celeste. Reading map, mapamundi para colorear, scratch map.">
+<title>Mis libros</title>
+<meta name="claude:search" content="Página de libros con dos pestañas: un mapa del mundo para marcar en amarillo o verde de qué países se leyó un libro, y un muro de post-its con citas subrayadas en el Kindle, con filtros por libro y buscador. Reading map, quote wall.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -9,12 +9,20 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Overpass,system-ui,sans-serif;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Overpass,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#v-mapa{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr) 340px}
+#v-citas{flex:1;min-height:0}[hidden]{display:none!important}
+nav{display:flex;align-items:center;gap:4px;padding:0 16px;border-bottom:1px solid var(--rule)}
+nav b{margin-right:auto;font-weight:800;font-size:18px}
+nav a{color:var(--soft);text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid light-dark(#0b6a8a,#8fd8f0);outline-offset:2px}
-@media(max-width:900px){body{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}}
+@media(max-width:900px){#v-mapa{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
+<nav aria-label="Secciones"><b>Mis libros</b><a href="#mapa-v">Mapa</a><a href="#citas">Citas</a></nav>
+<div id="v-mapa">
 <style>
 #mapa{position:relative;background:var(--sea);overflow:hidden}
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;overflow:visible}
@@ -35,7 +43,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #globo{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:6px;font-size:14px;font-weight:600;white-space:nowrap}
 [hidden]{display:none!important}
 </style>
-<main id="mapa">
+<section id="mapa">
 <svg id="svg" viewBox="0 0 2000 930" role="img" aria-label="Mapa del mundo. Los países también se pueden pintar desde la lista."><g id="capa"></g></svg>
 <div class="pin" id="pinceles" hidden role="group" aria-label="Color para pintar">
 <button data-c="y" aria-pressed="true"><i style="background:var(--y)"></i>Amarillo</button>
@@ -48,7 +56,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 <div id="aviso" role="status"><span id="msg">Cargando el mapa…</span><button id="deshacer" hidden>Deshacer</button></div>
 <div id="globo" hidden></div>
-</main>
+</section>
 <style>
 aside{display:flex;flex-direction:column;overflow:hidden;border-left:1px solid var(--rule)}
 header{padding:18px 16px 10px}
@@ -82,6 +90,8 @@ h1{font-size:22px;line-height:1.1;font-weight:800;margin:0 0 10px}
 <div id="lista"></div>
 <footer><span id="estado">Solo lectura</span><button id="entrar">Editar</button><button id="salir" hidden>Salir de edición</button></footer>
 </aside>
+</div>
+<main id="v-citas" hidden></main>
 <style>
 footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:4px 16px;font-size:14px;color:var(--soft)}
 footer button{border:0;background:none;min-height:44px;padding:0;font-weight:800;color:var(--ink);text-decoration:underline}
@@ -200,7 +210,7 @@ function escala(){ // puntos y nombres mantienen su tamaño en pantalla
     if(cabe){m.txt.setAttribute('font-size',12*f);m.txt.setAttribute('y',p.y+(p.s?18:4)*f)}
   }
 }
-const ro=new ResizeObserver(()=>{const r=$('svg').getBoundingClientRect();u=1/Math.min(r.width/2000,r.height/930);if(P.length)escala()});
+const ro=new ResizeObserver(()=>{const r=$('svg').getBoundingClientRect();if(!r.width)return;u=1/Math.min(r.width/2000,r.height/930);if(P.length)escala()});
 
 function armar(datos){
   const NS='http://www.w3.org/2000/svg',nuevo=(t,a)=>{const e=document.createElementNS(NS,t);for(const x in a)e.setAttribute(x,a[x]);return e};
@@ -276,4 +286,5 @@ const empezar=async d=>{
 hot?.ready?hot.ready(empezar):empezar(hot?.data);
 }
 </script>
+<script src="citas.js"></script>
 </body></html>

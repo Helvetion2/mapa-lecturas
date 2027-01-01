@@ -1,0 +1,549 @@
+[
+{
+"t": "Atmospheric Modeling",
+"a": "Eugenia Kalnay",
+"s": "e",
+"c": [
+"Bjerknes (1904)pointed out for the first time that there is a complete set of seven equations with seven unknowns that governs the evolution of the atmosphere:",
+"equation of state for ideal gases",
+"V. Bjerknes (1904)pointed out for the first time that there is a complete set of seven equations with seven unknowns that governs the evolution of the atmosphere",
+"the bottom and top of the atmosphere",
+"Here α = 1/ρ is the specific volume (the inverse of the density ρ), p is the pressure, φe is the Newtonian gravitational potential",
+"Thermodynamic energy equation or conservation of energy equation This equation expresses that if heat is applied to a parcel at a rate of Q per unit mass, this heat can be used to increase the internal energy CvT and/or to produce work of expansion",
+"Equation for conservation of water vapor mixing ratio q This equation simply indicates that the total amount of water vapor in a parcel is conserved as the parcel moves around, except when there are sources (evaporation E) and sinks (condensation C)",
+"The three types of waves are present in the solutions of the governing equations, and different approximations such as the",
+"We consider motions with horizontal scales L smaller than the radius of the earth.",
+"linearize the equations (neglect terms which are products of perturbations)",
+"isothermal basic state in the atmosphere",
+"We now consider a more general case, including all waves simultaneously",
+"N 2 and the scale height H = RT/g are constant",
+"constants α and β as markers for the hydrostatic and the quasi-Boussinesq approximations respectively. They can take the value 1 or 0. If we make α = 0, it indicates that we are making the hydrostatic approximation, i.e. , neglecting the vertical acceleration in (2.3.17c). If we make β = 0, it indicates that we are making the anelastic or quasi-Boussinesq approximation, i.e. , assuming that the mass weighted three-dimensional divergence is zero. Otherwise the markers take the value 1. These markers will be used in the next section, where we discuss filtering approximations",
+"This is the frequency dispersion relationship for waves in an atmosphere with an isothermal basic state",
+"Equation (2.3.22)indicates that depending on the sign of n2 we can have either external or internal wave solutions",
+"the waves do not oscillate in the vertical",
+"Shallow” means that the vertical depth is much smaller than the typical horizontal depth, which justifies the hydrostatic",
+"Assume that the atmosphere is in quasi-geostrophic balance: v = vg + vag = vg + εv where we assume that the typical size of the ageostrophic wind is much smaller (order ε = U/f L, the Rossby number)than the geostrophic wind εv << vg, and that the same is true for their time derivatives ε∂v/∂t << ∂vg/∂t. The geostrophic wind is given by 1 v f",
+"Second order linear partial differential equations are classified into three types depending on the sign of β2 − αγ",
+"Equations are hyperbolic, parabolic or elliptic if the sign is positive, zero, or negative",
+"Poisson’s steady state equations temperature (ellipticof )a .plate, streamfunction",
+"steady state equations temperature (ellipticof )a .plate, streamfunction/vorticity relationship. The behavior of the solutions, the proper initial and/or boundary conditions, and the numericalmethods that can be used to find the solutions depend essentially on the type 68",
+"problem. If too many initial/boundary conditions are specified, there will be no solution. If too few are specified, the solution will not be unique. If",
+"If too few are specified, the solution will not be unique. If the number of initial/boundary conditions",
+"Second order elliptic equations require one boundary condition on each point of the spatial boundary",
+"Linear parabolic equations require one initial condition at the initial time and one boundary condition at each point of the spatial boundaries",
+"For nonlinear equations, no general statements can be made, but physical insight and local linearization can help to determine proper initial/boundary conditions",
+"The difference between the PDE and the FDE is the discretization error or local (in space and time) truncation error",
+"limit x → 0, t → 0",
+"FDE converges to the PDE solution",
+"( jx, nt) → u(x, t)when jx → x, nt → t, x → 0, t → 0",
+"µ = ct/x is the Courant number",
+"The problem with extrapolation is that the maximum absolute value of the solution U j n increases with each time step",
+"the condition 0 ≤ µ ≤ 1 is not satisfied, then the solution is not bounded and it grows with n. If we let t, x → 0 with µ = const. , it only makes things worse, because",
+"practice, if the condition 0 ≤ µ ≤ 1 is not satisfied, the FDE “blows up” in a few time",
+"FDE is computationally stable if the solution of the FDE at a fixed time t = nt remains bounded as",
+"–Richtmyer theorem: Given a properly posed linear initial value problem, and a finite difference scheme that satisfies the consistency condition, then the stability of the FDE is the necessary and sufficient condition for convergence",
+"x → 0, but because we want",
+"then the errors u( jx, nt",
+"In these schemes the advection or diffusion terms are written in terms of the new time level variables",
+"Elliptic equations are boundary value problems",
+"We will be assuming plane wave solutions aligning the x-axis along the horizontal direction of propagation",
+"Here k = 2π/L x and m = 2π/L z are horizontal and vertical wavenumbers",
+"respectively, ν = 2π/T is the frequency, and U, V, W, and P are constant amplitudes",
+"FDR) ν = f (k, m, parameters",
+"The phase speed is the speed of individual wave crests and valleys, and the group velocity is the speed at which wave energy propagates in the horizontal and vertical directions",
+"A parcel displaced in a stable atmosphere will oscillate vertically with frequency",
+"Inertia oscillations are horizontal and are due to the basic rotation",
+"are no pressure perturbations and no stratification.",
+"the acceleration perpendicular to the wind, corresponding to a circular wind oscillation. In",
+"we cannot have external waves with rigid top and bottom boundary conditions: external waves require a free surface at the top (or at the bottom)",
+"Now there is both vertical and horizontal propagation",
+"When we neglect the time derivative of one of the equations of motion, we convert it from a prognostic equation into a diagnostic equation",
+"we eliminate a restoring force that supports a certain type of wave. We call this a “filtering approximation”",
+"This is the “ultimate” filtering approximation: it filters out sound waves, inertia and gravity oscillations",
+"derivatives ν = 0, we obtain from the perturbed equations (2.3.17), the",
+"neglect all time derivatives ν =",
+"The waves corresponding to the geostrophic mode are Rossby-type waves with a frequency small compared with the Coriolis or inertial frequency",
+"Rossby waves are quasi-geostrophic (ν2 << f 2), hydrostatically balanced, and the flow is quasi-horizontal (w∗/H << U ∗/L), and therefore quasi-nondivergent (∇ ·",
+"neglected the time derivative ∂ρ/∂t compared with ∇H · v∗, ∂w∗/∂z in the continuity equation."
+]
+},
+{
+"t": "Atmospheric Science",
+"a": "Wallace y Hobbs",
+"s": "e",
+"c": [
+"Air pressure at any height in the atmosphere is due to the force per unit area exerted by the weight of all of the air lying above that height",
+"The net upward force acting on a thin horizontal slab of air, due to the decrease in atmospheric pressure with height, is generally very closely in balance with the downward force due to gravitational attraction that acts on the slab. If the net upward force on the slab is equal to the downward force on the slab, the atmosphere is said to be in hydrostatic balance",
+"Because we know that pressure decreases with height, p must be a negative quantity",
+"The geopotential  at any point in the Earth’s atmosphere is defined as the work that must be done against the Earth’s gravitational field to raise a mass of 1 kg from sea level to that point. In other words,  is the gravitational potential per unit mass",
+"The geopotential at a particular point in the atmosphere depends only on the height of that point and not on the path through which the unit mass is taken in reaching that point",
+"the geopotential height Z as",
+"that the thickness of the layer between any two pressure surfaces p2 and p1 is proportional to the mean virtual temperature of the layer",
+"Tv . We can visualize that as Tv increases, the air between the two pressure levels expands and the layer becomes thicker.",
+"the change in the geopotential height is related geometrically to the thickness of the intervening layer, which, in turn, is directly proportional to the mean virtual temperature of the layer"
+]
+},
+{
+"t": "Dynamic Meteorology",
+"a": "James Holton",
+"s": "e",
+"c": [
+"all field variables are divided into two parts, a basic state portion, which is usually assumed to be independent of time and longitude, and a perturbation portion, which is the local deviation of the field from the basic state",
+"is the deviation from that average",
+"The basic assumptions of perturbation theory are that the basic state variables must themselves satisfy the governing equations when the perturbations are set to zero,",
+"and the perturbation fields must be small enough so that all terms in the governing equations that involve products of the perturbations can be neglected.",
+"If terms that are products of the perturbation variables are neglected, the nonlinear governing equations are reduced to linear differential equations",
+"For equations with constant coefficients the solutions are sinusoidal or exponential in character",
+"Solution of perturbation equations then determines such characteristics as the propagation speed, vertical structure, and conditions for growth or decay of the waves.",
+"Wave motions are oscillations in field variables",
+"that propagate in space and time",
+"the harmonic oscillator is that the period, or time required to execute a single oscillation, is independent of the amplitude of the oscillation",
+"Propagating waves can also be characterized by their amplitudes and phases.",
+"In a propagating wave, however, phase depends not only on time, but on one or more space variables as well. Thus, for a one-dimensional wave propagating in the x direction, φ(x, t) = kx − νt − α. Here the wave number",
+"Waves in fluids result from the action of restoring forces on fluid parcels that have been displaced from their equilibrium positions",
+"discrete molecular nature of the atmosphere can be ignored",
+"and the atmosphere can be regarded as a continuous fluid medium, or continuum",
+"A “point” in the continuum is regarded as a volume element that is very small compared with the volume of atmosphere under consideration, but still contains a large number of molecules. The expressions air parcel and",
+"dimensional homogeneity. That is, all terms in the equations expressing these laws must have the same physical dimensions",
+"the absence of atmospheric motions the gravity force must be exactly balanced by the vertical component of the pressure gradient force",
+"hydrostatic balance provides an excellent approximation for the vertical dependence of the pressure",
+"thickness of a layer bounded by isobaric surfaces is proportional to the mean temperature of the layer",
+"Pressure decreases more rapidly with height in a cold layer than in a warm layer. It",
+"Any single-valued monotonic function of pressure or height may be used as the independent vertical coordinate",
+"Thus, this so-called σ coordinate system is particularly useful in regions of strong topographic variations",
+"conservation of mass, conservation of momentum, and conservation of energy. The",
+"Atmospheric motions are governed by three fundamental physical principles: conservation of mass, conservation of momentum, and conservation of energy",
+"derived by considering the budgets of mass, momentum, and energy for an infinitesimal control volume in the fluid",
+"whose position is fixed relative",
+"control volume consists of a parallelepiped of sides δx, δy, δz, whose",
+"the control volume moves about following the motion of the fluid, always containing the same fluid particles",
+"In the Lagrangian system, however, it is necessary to follow the time evolution of the fields for various individual fluid parcels",
+"the rate of change of a field variable following the motion and its rate of change at a fixed point. The former is called the substantial, the total, or the material derivative (it will be denoted by D/Dt). The latter is called the local derivative (it is merely the partial derivative with respect to time",
+"It gives the contribution to the local temperature change due to air motion",
+"If the total derivative of a field variable is zero, then that variable is a conservative quantity following the motion",
+"Circulation and vorticity are the two primary measures of rotation in a fluid. Circulation, which is a scalar integral quantity, is a macroscopic measure of rotation for a finite area of the fluid. Vorticity, however, is a vector field that gives a microscopic measure of the rotation at any point in the fluid",
+"In large-scale dynamic meteorology, we are in general concerned only with the vertical components of absolute and relative vorticity, which are designated by η and ζ, respectively. η ≡ k · (∇ × Ua), ζ ≡ k · (∇ × U) In the remainder of this book, η and ζ are referred to as absolute and relative vorticities, respectively, without adding the explicit modifier “vertical component of. ” Regions of positive ζ are associated with cyclonic storms in the Northern Hemisphere; regions of negative ζ are associated with cyclonic storms in the Southern Hemisphere.Thus, the distribution of relative vorticity is an excellent diagnostic for weather analysis.Absolute vorticity tends to be conserved following the motion at midtropospheric levels; this conservation property is the basis for the simplest dynamical forecast scheme discussed in Chapter 13.",
+"The difference between absolute and relative vorticity is planetary vorticity, which is just the local vertical component of the vorticity of the earth due to its rotation; k · ∇× Ue = 2 sin φ ≡ f .Thus, η = ζ +f or, in Cartesian coordinates, ∂v ∂u ∂v ∂u ζ = − ∂x ∂y , η = − ∂x ∂y +",
+"net vertical vorticity component is the result of the sum of two parts: (1) the rate of change of wind speed normal to the direction of flow –∂V /∂n, called the shear vorticity; and (2) the turning of the wind along a streamline V/Rs, called the curvature vorticity",
+"curved flow may have zero vorticity provided that the shear vorticity is equal and opposite to the curvature vorticity",
+"isentropic surface, density is a function of pressure alone, and the solenoidal term in the circulation theorem (4.3) vanishes",
+"According to (4.12), potential vorticity is conserved following the motion in adiabatic frictionless flow.",
+"potential vorticity is always in some sense a measure of the ratio of the absolute vorticity to the effective depth of the vortex",
+"4.12), for example, the effective depth is just the differential distance between potential temperature surfaces measured in pressure units (−∂θ/∂p)",
+"ζ + f )/h = η/h = Const",
+"In a homogeneous incompressible fluid, potential vorticity conservation takes a somewhat simpler form. In this case, because density is a constant, the horizontal area must be inversely proportional to the depth, h, of the fluid parcel",
+"If the depth, h, is constant, (4.13) states that absolute vorticity is conserved following the motion",
+"flow is shown. We suppose that upstream of the mountain barrier the flow is a uniform zonal flow so that ζ = 0.",
+"4.5.1 The Barotropic (Rossby) Potential Vorticity Equation"
+]
+},
+{
+"t": "La Divina Comedia",
+"a": "Dante Alighieri",
+"s": "l",
+"c": [
+"Pues temo, si me entrego a ese viaje, que ese camino sea una locura;",
+"Entonces se echó a andar, y yo tras él",
+"Mas yo, ¿por qué he de ir?",
+"Me hallaba entre las almas suspendidas 52 y me llamó una dama santa y bella",
+"Si en la corte del cielo te apadrinan tres mujeres tan bienaventuradas, y mis palabras tanto bien prometen.»",
+"Vamos, que mi deseo es como el tuyo. Sé mi guía, mi jefe, y mi maestro.»",
+"DEJAD, LOS QUE AQUÍ ENTRÁIS, TODA ESPERANZA.",
+"que perdieron el bien del intelecto.",
+"la secta de los reos a Dios y a sus contrarios displacientes",
+"Hijo mío -cortés dijo el maestro los que en ira de Dios hallan la muerte llegan aquí de todos los países",
+"y aunque tengan méritos, no basta, pues están sin el bautismo",
+"Es Homero, el mayor de los poetas; el satírico Horacio luego viene; tercero, Ovidio; y último, Lucano",
+"al levantar un poco más la vista, vi al maestro de todos los que saben, 131 sentado en filosófica familia. 132 Todos le miran, todos le dan honra: y a Sócrates, que al lado de Platón, están más cerca de él que los restantes;",
+"Allí el horrible Minos rechinaba. 4 A la entrada examina los pecados; juzga y ordena según se relíe",
+"que conocieses tan turbios deseos",
+"Era el tercer recinto, el de la lluvia eterna, maldecida, fría y densa: de regla y calidad",
+"cogió tierra mi guía y a puñadas"
+]
+},
+{
+"t": "Apuntes de sinóptica: ondas",
+"a": "",
+"s": "e",
+"c": [
+"La característica del flujo de gran escala en niveles altos difiere considerablemente de aquel en niveles bajos. Los niveles altos están caracterizados por ondas (vaguadas y cuñas), mientras que los niveles bajos exhiben en general centros cerrados de altas y bajas presiones",
+"solenoides generados por la diferencia de radiación",
+"convertir energía del flujo medio en energía de las perturbaciones y a partir de ahí hacer el intercambio de T  éstas deben ser las ondas cortas",
+"las ondas van a desplazarse siempre hacia el oeste respecto del flujo medio",
+"c depende del flujo medio, la longitud de onda y la latitud",
+"la velocidad de fase aumenta rápidamente con el aumento de la longitud de onda"
+]
+},
+{
+"t": "Artículo sobre ciclogénesis explosiva",
+"a": "Dalpiva",
+"s": "e",
+"c": [
+"The simulations showed that surface heat flux had an important contribution in developing the explosive cyclogenesis, and that the latent heat flux (LHF) has a larger contribution than the sensible heat flux (",
+"the LHF effects were 2–3 times larger than the SHF ones",
+"the magnitudes and extensions of the effects grew with simulation time; ii) the maximum effects appeared in the southeastern part of the cyclone (warm front sector)",
+"the LHF effects were observed in the neighborhood of the cyclone, while the SHF effects were more spread out over the domain",
+"Climatological studies have shown that southeast South America is a high frequency area of extratropical cyclogenesis or cyclone passage"
+]
+},
+{
+"t": "Chernóbil 01:23:40",
+"a": "Andrew Leatherbarrow",
+"s": "l",
+"c": [
+"Chernobyl Notebook, de Grigori Medvédev,",
+"Toda materia se compone de átomos, y cada átomo es en su mayor parte espacio vacío con un diminuto",
+"Cada átomo tendrá la misma cantidad de electrones orbitando que número de protones, pero los átomos del mismo elemento pueden tener distinto número de neutrones.",
+"reacción en cadena por fisión,",
+"en este caso, lo que se hace es controlar la liberación de neutrones para generar el calor que se precisa.",
+"de arriba de las paredes y robar lo que fuese que hubiera allí. Ahora no queda nada, y los demás",
+"vio obligado a improvisar. Hicieron traer un tanque"
+]
+},
+{
+"t": "Artículo sobre predictibilidad",
+"a": "Shukla",
+"s": "e",
+"c": [
+"is suggested that future research on prediction of weather and climate be carried out in a unified framework",
+"the forecast error at day one has been reduced by more than 50%. This has occurred due to steady progress in improving the initial conditions of the atmosphere (which is mainly due to better data quality procedures, better assimilation techniques, and higher resolution models) and improving the accuracy and parameterizations in weather prediction models",
+"statement is as valid today as it was 27 years ago. After publication of Lorenz’s paper, it could have been argued that as we continue to increase the resolution of models and resolve fast growing instabilities, the growth rate of initial errors becomes so large that no additional advantage will be gained by increasing the resolution of models. This",
+"In a classic paper Lorenz (1969) demonstrated how in a two-dimensional barotropic system an initial error in small scales induces error growth in larger scales. He showed that the predictability limit depended sensitively on the equilibrium energy spectrum. For a -5/3",
+"Certain regions of the global atmosphere are so strongly determined by the underlying boundary conditions (viz sea surface temperature) that they do not show sensitive dependence on initial conditions of the atmosphere, and it should be possible to predict the atmospheric circulation (and rainfall) for as long as the lower boundary forcing can be predicted",
+"in order to make better estimate of predictability of seasonal mean circulation and rainfall, it is essential to utilize high resolution models which can resolve and describe organized cloud systems with deep moist convection in the atmosphere, small scale orographic and landscape features overland, and energetic eddies in the oceans"
+]
+},
+{
+"t": "22/11/63",
+"a": "Stephen King",
+"s": "l",
+"c": [
+"que haga algo. Algo que él mismo habría hecho si el cáncer no le hubiera detenido. Dijo que volvió y se quedó cuatro años (eso era lo que creía recordar que había dicho, al menos), pero cuatro años no fueron suficientes"
+]
+},
+{
+"t": "Las venas abiertas de América Latina",
+"a": "Eduardo Galeano",
+"s": "l",
+"c": [
+"Darcy Ribeiro estima que más de la mitad de la población aborigen de América, Australia y las islas oceánicas murió contaminada luego del primer contacto con los hombres blancos[16]",
+"Potosí contaba con 120.000 habitantes según el censo de 1573. Sólo veintiocho años habían transcurrido desde que la ciudad brotara entre los páramos andinos y ya tenía, como por arte de magia, la misma población que Londres y más habitantes que Sevilla, Madrid, Roma o París. Hacia 1650, un nuevo censo adjudicaba a Potosí 160.000 habitantes. Era una de las ciudades más grandes y más ricas del mundo, diez veces más habitada que Boston, en tiempos en que Nueva York ni siquiera había empezado a llamarse así.",
+"«La doble tragedia de los países en desarrollo consiste en que no sólo fueron víctimas de ese proceso de concentración internacional, sino que posteriormente han debido tratar de compensar su atraso industrial, es decir, realizar la acumulación originaria de capital industrial, en un mundo que está inundado con los artículos manufacturados por una industria ya madura, la occidental»",
+"las regiones hoy día más signadas por el subdesarrollo y la pobreza son aquellas que en el pasado han tenido lazos más estrechos con la metrópoli y han disfrutado de períodos de auge. Son las regiones que fueron las mayores productoras de bienes exportados hacia Europa o, posteriormente, hacia Estados Unidos, y"
+]
+},
+{
+"t": "Apuntes de ondas",
+"a": "",
+"s": "e",
+"c": [
+"Supondremos pues que los materiales forman un continuo. El sistema tiene entonces infinitos grados de libertad que son las tres coordenadas de cada punto. Entendemos por grado de libertad a las coordenadas necesarias para caracterizar el estado del sistema."
+]
+},
+{
+"t": "Apuntes de Física 2",
+"a": "Depine",
+"s": "e",
+"c": [
+"Si la soga tiene otras condiciones en los extremos, pasa algo similar a lo que hemos visto, cambia la forma de los modos, pero los modos siguen siendo \\ortogonales\" entre s´ı, en el sentido de que sus integrales son deltas de Kronecker, tal como ocurre para sogas con extremos fijos, ver ec. (3.63)",
+"Si en un medio continuo infnito hubiera una ´unica onda progresiva, seguir´ıa propag´andose sin modificaciones. Pero si la onda progresiva se encontrara con una discontinuidad, necesariamente deber´ıa aparecer una onda regresiva, para poder ajustar las condiciones de contorno en la discontinuidad. Por este motivo en sistemas limitados en el espacio, como en la soga con extremos fijos, sobreviven s´olo ondas estacionarias, que pueden ser interpretadas como superposici´on de ondas viajeras con amplitudes y periodicidades espaciales adecuadas para ajustar las condiciones en ambos extremos.",
+"seg´un (4.10), toda onda unidimensional que depende de una coordenada fija en el espacio es siempre combinaci´on lineal de dos ondas: una progresiva y otra regresiva. Si bien el resultado (4.10) es muy fuerte, porque no toda funci´on de dos variables se escribe como suma de dos funciones de una sola variable, su demostraci´on no dice nada sobre la forma que tienen las funciones f y g.",
+"Ser´a siempre posible encontrar las funciones f y g para condiciones iniciales arbitrarias"
+]
+},
+{
+"t": "Piranesi",
+"a": "Susanna Clarke",
+"s": "l",
+"c": [
+"sepa, no sigue prácticas religiosas.",
+"me encontré con un nuevo problema: una colonia de grandes",
+"Caí en la cuenta de que la búsqueda del Conocimiento nos ha empujado a pensar en la Casa como si fuera una suerte de acertijo por resolver, un texto por interpretar, y que si algún día descubrimos el Conocimiento, entonces tendremos la sensación de que la Casa ha perdido su Valor y no es más que un mero decorado.",
+"(bajo la letra «O») cuando vi con el rabillo del ojo una entrada situada más arriba:",
+"n.º 3 y 5 sí que existían, claro, de forma que las entradas",
+"he explicado, están metidos en un bolso de bandolera que guardo escondido tras la Estatua de un Ángel enredado en una Rosaleda en la Esquina Noreste de la Segunda Sala al Norte. Es una Estatua entre miles, entre millones. ¿Cómo iba uno u otra a saber dónde mirar? Me quedé sentado mucho rato, sumido en mis pensamientos. No recordaba en absoluto haber arrancado aquellas páginas pero, siendo realistas, ¿quién más podía haberlo hecho? Hace tiempo que sé que no recuerdo muchas cosas que han sucedido, incluso muchas cosas que he hecho (como escribir esas entradas misteriosas): bien podía haber arrancado las páginas.",
+"verdad). —Voy a buscar algo para ayudarte a bajar de aquí —dije—. No te pongas nerviosa, vuelvo tan pronto como pueda. Bajé por el Torso del Coloso y me dejé caer. Las Aguas me llegaban a los muslos. Las vadeé hasta la Tercera Sala al Norte y subí por las Estatuas hasta llegar a los lugares donde guardaba mis cosas. Todo estaba húmedo, pero no empapado. Recobré las redes de pesca, una botella de Agua Dulce y una porción de algas desecadas (es importante mantener el cuerpo bien hidratado y nutrido). Regresé a la Primera Sala al Oeste. Las Aguas habían bajado un poco más, ahora solo me llegaban a la rodilla. Volví a subir por el Gigante Cornudo, le di a Raphael un poco de agua e hice que comiera algunas algas (no creo que las encontrara muy buenas). A continuación, anudé las redes de pescar entre sí y las sujeté a uno de los Brazos del Coloso. Pendían a medio metro del Suelo. Entonces le mostré a Raphael cómo bajar por las redes. Vadeamos las Aguas hasta el Primer Vestíbulo y subimos por la Gran Escalera hasta encontrarnos fuera de su alcance. Nos sentamos en un peldaño. Teníamos las ropas pegadas al cuerpo. Mi cabello —que es oscuro",
+"«Está muerto. Mi único amigo. Mi único enemigo»."
+]
+},
+{
+"t": "Fluid Mechanics",
+"a": "Kundu y Cohen",
+"s": "e",
+"c": [
+"Instability at the interface between two horizontal parallel streams of different velocities and densities, with the heavier fluid at the bottom, is called the Kelvin–Helmholtz instability",
+"Assume that the layers have infinite depth and that the interface has zero thickness.",
+"the perturbed flow must be irrotational in each layer because the motion develops from an irrotational basic flow of uniform velocity in each layer",
+"The flow can therefore be described by a velocity potential that satisfies the Laplace equation",
+"The kinematic boundary condition is that the fluid particles",
+"at the interface must move with the interface",
+"The dynamic boundary condition at the interface is that the pressure must be continuous across the interface (if surface tension is neglected), requiring p1 = p2 at z = ζ. The unsteady Bernoulli equations are",
+"(ζ, φ1, φ2) = (ζˆ , φ1ˆ , φ2ˆ ) eik(x−ct),",
+"but c = cr + ici is complex. The flow is unstable if there exists a positive ci.",
+"Equation (12.51) shows that for each growing solution there is a corresponding decaying solution.",
+"Note also that the dispersion relation of free waves in an initial static medium, given by Equation (7.105), is obtained from equation (12.51) by setting U1 = U2 = 0.",
+"If U1 ∕= U2, then one can always find a large enough k that satisfies the requirement for instability. Because all wavelengths must be allowed in an instability analysis, we can say that the flow is always unstable (to short waves) if U1 ∕= U2.",
+"Consider now the flow of a homogeneous fluid (ρ1 = ρ2) with a velocity discontinuity, which we can call a vortex sheet. Equation (12.51) gives",
+"The vortex sheet is therefore always unstable to all wavelengths.",
+"The Kelvin–Helmholtz instability is caused by the destabilizing effect of shear, which overcomes the stabilizing effect of stratification.",
+"Shear instability of stratified fluids is ubiquitous in the atmosphere and the ocean and believed to be a major source of internal waves in them",
+"The source of energy for generating the Kelvin–Helmholtz instability is derived from the kinetic energy of the shear flow. The disturbances essentially smear out the gradients until they cannot grow any longer",
+"which means that the potential energy of the system has increased after the instability. The required energy has been drawn from the kinetic energy of the basic field.",
+"Another common wave motion, and the one we are most familiar with from everyday experience, is the one that occurs at the free surface of a liquid, with gravity playing the role of the restoring force. These are called surface gravity waves. Gravity waves, however, can also exist at the interface between two fluids of different density, in which case they are called internal gravity waves.",
+"we shall assume that the waves have small amplitude, in which case the governing equation becomes linear",
+"ω0 = ω + U • K, (7.20) where ω0 is the observed frequency at a fixed point, and ω is the intrinsic frequency measured by an observer moving with the mean flow",
+"the amplitude a of oscillation of the free surface is small, in the sense that both a/λ and a/H are much smaller than one",
+"The frequency of the waves is assumed large compared to the Coriolis frequency, so that the waves are unaffected by the earth’s rotation",
+"The fluid is assumed to have small viscosity,",
+"This shows that the speed of propagation of a wave component depends on its wavenumber. Waves for which c is a function of k are called dispersive because waves of different lengths, propagating at different speeds, “disperse” or separate.",
+"The group velocity of deep-water gravity waves is half the phase speed.Shallow-water waves, on the other hand, are nondispersive, for which c = cg",
+"In Section 6 we noted that, for surface waves, the shallow-water approximation is equivalent to the hydrostatic approximation, and results in a depth-independent horizontal velocity.",
+"We shall now summarize the results of interfacial waves presented in the preceding three sections. In the case of two infnitely deep fluids, only the baroclinic mode is possible, and it has a frequency of ω = ε√gk.",
+"If the upper layer has finite thickness, then both baroclinic and barotropic modes are possible. In the barotropic mode, η and ζ are in phase, and the flow decreases exponentially away from the free surface. In the baroclinic mode, η and ζ are out of phase, the horizontal velocity changes direction across the interface, and the motion decreases exponentially away",
+"If we also make the long-wave approximation for the upper layer, then the phase speed of interfacial waves in the baroclinic mode is c = √g′H, the fluid velocity in the upper layer is almost horizontal and depth independent, and the pressure in the upper layer is hydrostatic"
+]
+},
+{
+"t": "Atmosphere-Ocean Dynamics",
+"a": "Gill",
+"s": "e",
+"c": [
+"This chapter marks the beginning of a more detailed study of the way the atmosphere-ocean system tends to adjust to equilibrium. The adjustment processes are most easily",
+"switched off,” leaving the atmosphere and ocean with some nonequilibrium distribution of properties"
+]
+},
+{
+"t": "Sapiens. De animales a dioses",
+"a": "Yuval Noah Harari",
+"s": "l",
+"c": [
+"En consecuencia, se considera que los dos tipos de animales son dos especies distintas, que se desplazan a lo largo de rutas evolutivas separadas.",
+"comparten el mismo acervo de ADN.",
+"Hace exactamente 6 millones de años, una única hembra de simio tuvo dos hijas. Una se convirtió en el ancestro de todos los chimpancés, la otra es nuestra propia abuela.",
+"Los humanos en Europa y Asia occidental evolucionaron en Homo neanderthalensis («hombre del valle del Neander»),",
+"Asia estaban pobladas por Homo erectus, «hombre erguido»,",
+"En la isla de Java, en Indonesia, vivió Homo soloensis, «el hombre del valle del Solo», que estaba adaptado a la vida en los trópicos.",
+"En cambio, la humanidad alcanzó tan rápidamente la cima que el ecosistema no tuvo tiempo de adecuarse.",
+"Al haber sido hasta hace muy poco uno de los desvalidos de la sabana, estamos llenos de miedos y ansiedades acerca de nuestra posición, lo que nos hace doblemente crueles y peligrosos. Muchas calamidades históricas, desde guerras mortíferas hasta catástrofes ecológicas, han sido consecuencia de este salto demasiado apresurado.",
+"los euroasiáticos de la actualidad no son sapiens puros. Son una mezcla de sapiens y neandertales. De manera parecida, cuando los sapiens alcanzaron Asia oriental, se entrecruzaron con los erectus locales, de manera que chinos y coreanos son una mezcla de sapiens y erectus.",
+"«teoría de la sustitución», cuenta una historia muy distinta: una historia de incompatibilidad,",
+"De acuerdo con esta teoría, los sapiens sustituyeron a todas las poblaciones humanas anteriores sin mezclarse con ellas. Si este fuera el caso, los linajes de todos los humanos contemporáneos pueden remontarse, exclusivamente, a África oriental, hace 70.000 años. Todos somos «sapiens puros».",
+"Pero si la teoría del entrecruzamiento es cierta, bien pudiera haber diferencias genéticas entre africanos, europeos y asiáticos que se remonten a cientos de miles de años. Esto es dinamita política, que podría proporcionar material para teorías raciales explosivas.",
+"Hace unos 45.000 años, de alguna manera cruzaron el mar abierto y desembarcaron en Australia, un continente que hasta entonces no había sido hollado por los humanos.",
+"sapiens ya habían poblado África oriental hace 150.000 años, no empezaron a invadir el resto del planeta Tierra y a llevar a la extinción a las otras especies humanas hasta hace solo unos 70.000 años.",
+"Pero entonces, a partir de hace aproximadamente 70.000 años, Homo sapiens empezó a hacer cosas muy especiales. Alrededor de esta fecha, bandas de sapiens abandonaron África en una segunda oleada. Esta vez expulsaron a los neandertales y a todas las demás especies humanas no solo de Oriente Próximo, sino de la faz de la Tierra.",
+"La aparición de nuevas maneras de pensar y comunicarse, hace entre 70.000 y 30.000 años, constituye la revolución cognitiva. ¿Qué la causó? No estamos seguros. La teoría más ampliamente compartida aduce que mutaciones genéticas accidentales"
+]
+},
+{
+"t": "El corazón de las enseñanzas de Buda",
+"a": "Thich Nhat Hanh",
+"s": "l",
+"c": [
+"el núcleo de las enseñanzas de Buda lo constituyen las Cuatro Nobles Verdades: el sufrimiento, la causa del sufrimiento, la extinción del sufrimiento y el camino que conduce a la extinción del sufrimiento;",
+"Sermón sobre la puesta en movimiento de la Rueda del Dharma",
+"La Segunda Noble Verdad es el origen, las raíces, la naturaleza, la creación o el surgimiento (samudaya) del sufrimiento.",
+"La Primera Noble Verdad es el sufrimiento (dukkha).",
+"La Tercera Noble Verdad es dejar (nirodha) de crear sufrimiento evitando hacer todo aquello que nos lo causa. Y, ahora, una buena noticia.",
+"La Cuarta Noble Verdad es la senda (marga) que conduce a abstenernos de hacer aquello que nos provoca sufrimiento. Ésta es la senda que más necesitamos. Buda la denominó el Noble Óctuple Sendero.",
+"la Visión Correcta, la Comprensión Correcta, el Habla Correcta, la Acción Correcta, el Medio de Vida Correcto, la Diligencia Correcta, la Atención Correcta y la Concentración Correcta.[",
+"el budismo original, las numerosas escuelas budistas y el budismo mahayana.",
+"Debemos recordar que Buda no hablaba en pali, sánscrito ni prácrito, sino en un dialecto local llamado magadhi o ardhamagadhi, y que no existe ningún texto de las palabras de Buda escrito en su propia lengua."
+]
+},
+{
+"t": "Todos los fuegos el fuego",
+"a": "Julio Cortázar",
+"s": "l",
+"c": [
+"y polvos rachel y cepillos con mangos transparentes."
+]
+},
+{
+"t": "Latitudes piratas",
+"a": "Michael Crichton",
+"s": "l",
+"c": [
+"deriva. —A fe que alguna plaga o calamidad debió de",
+"Hunter reconoció el viejo truco de lobo de mar para localizar el ojo de un huracán. Si te situabas de pie con los brazos abiertos y de espaldas al viento, se suponía que el ojo de la tormenta se encontraba aproximadamente dos grados más adelante respecto a la dirección indicada por la mano izquierda."
+]
+},
+{
+"t": "Una breve historia de casi todo",
+"a": "Bill Bryson",
+"s": "l",
+"c": [
+"La próxima vez que te quejes de que no hay nada que ver, recuerda que siempre puedes echar un vistazo al nacimiento del universo.",
+"En primer lugar, para que estés ahora aquí, tuvieron que agruparse de algún modo, de una forma compleja y extrañamente servicial, trillones de átomos errantes. Es una disposición tan especializada y tan particular que nunca se ha intentado antes y que sólo existirá esta vez. Durante los próximos muchos años —tenemos esa esperanza—, estas pequeñas partículas participarán sin queja en todos los miles de millones de habilidosas tareas cooperativas necesarias para mantenerte intacto y permitir que experimentes ese estado tan agradable, pero tan a menudo infravalorado, que se llama existencia."
+]
+},
+{
+"t": "Nosotros",
+"a": "Yevgueni Zamiatin",
+"s": "l",
+"c": [
+"casualidad) una sentencia realmente inteligente: «El amor y el hambre rigen el mundo». Ergo: para dominar el mundo, el hombre ha de vencer a los dominadores del mundo. Nuestros antepasados han pagado un precio muy alto para acabar con el hambre, y con esto me refiero a la Guerra de los Doscientos Años, la guerra entre la ciudad y el campo. Probablemente los salvajes debieron de aferrarse tercamente a su pan, tan sólo por unos prejuicios religiosos",
+"Nuestros dioses están aquí en la Tierra, y se hallan a nuestro lado en nuestras oficinas, en la cocina, en el taller, en la alcoba; los dioses se han convertido en lo que somos realmente, de modo que nosotros nos hemos convertido en dioses. Queridos lectores de un planeta lejano, iremos a verles, para que su existencia pueda transformarse en otra tan sublimemente racional y exacta como la nuestra.",
+"Existen dos fuerzas en la vida, la virtud y la energía. Una crea la dicha sosegada y el equilibrio dichoso, la otra conduce a la destrucción del equilibrio, al movimiento angustioso e indefinido.",
+"¿puede el ser humano ser feliz sin libertad, en una situación semejante a la de los animales de los zoológicos, que son alimentados y cuidados? En un Estado donde reina la tranquilidad y en el cual las necesidades materiales de la vida han sido mínimamente solucionadas, pero donde no hay libertad, de conciencia, de expresión, de movimientos, ¿alcanza el hombre su total desarrollo?"
+]
+},
+{
+"t": "Drácula",
+"a": "Bram Stoker",
+"s": "l",
+"c": [
+"—Bienvenido a mi casa. ¡Entre con libertad y por su propia voluntad!",
+"Nunca había visto a nadie que enflaqueciera tan rápidamente, desde que estuve en las Pampas y tuve una yegua que le gustaba ir a pastar por las noches.",
+"en la tumba de su familia, un señorial mausoleo en un solitario cementerio,",
+"¿Puede usted decirme por qué en las pampas, ¡oh!,",
+"—Bueno, ya saben a qué tendremos que enfrentarnos; pero tampoco nosotros carecemos de fuerza. Tenemos, por nuestra parte, el poder de asociarnos… Un poder que les es negado a los vampiros; tenemos fuentes científicas; somos libres para actuar y pensar, y nos pertenecen tanto las horas diurnas como las nocturnas. En efecto, por cuanto nuestros poderes son extensos, son también abrumadores, y estamos en libertad para utilizarlos. Tenemos una verdadera devoción a una causa y un fin que alcanzar que no tiene nada de egoísta. Eso es mucho ya.",
+"—Espero, doctor Seward, teniendo en cuenta lo que pueda suceder más adelante, que haya yo hecho todo lo posible por convencerlo a usted esta noche."
+]
+},
+{
+"t": "El último secreto",
+"a": "Dan Brown",
+"s": "l",
+"c": [
+"«La coincidencia es la manera que tiene Dios de permanecer en el anonimato», rezaba una famosa cita de Einstein.",
+"«Precognición.» «La capacidad de ver o prever acontecimientos futuros antes de que sucedan.»",
+"los cambios de paradigma solo tienen lugar cuando se ha alcanzado una masa crítica de fenómenos incompatibles.",
+"En lenguaje llano, nuestros cerebros interactúan con una matriz de percepción ya existente.",
+"Decir que alguien tiene una «mente iluminada» no es más que otro modo de decir que posee un «mejor receptor».",
+"Se apresuró a cruzar la puerta y accedió a la que Jorge Luis Borges había llamado una vez la biblioteca más exquisita de Europa.",
+"Library Genesis! —exclamó Faukman enojado—. ¡Nos ha hackeado la jodida Library Genesis! ¡Una de las organizaciones dedicadas a la piratería más conocidas del mundo! ¡¿Cómo has podido permitir que acceda a nuestros servidores, Alex?!",
+"empresa. —Bueno… —dijo Katherine mirando al vacío—.",
+"«La confusión crea caos… y el caos crea oportunidades». No contaba con mucho tiempo, pero había",
+"encuentran en el interior de Umbral.»",
+"El oráculo de Delfos experimentaba visiones con regularidad gracias a los gases que emanaban de una grieta del monte Parnaso, los aztecas hablaban con espíritus del futuro después de haber tomado peyote y los egipcios conocían acontecimientos futuros gracias al consumo de mandrágora y loto azul.",
+"El extraño caso del Dr. Jekyll y Mr. Hyde, de Robert Louis Stevenson.",
+"el plumífero rojo de la marca Patagonia"
+]
+},
+{
+"t": "Comentarios al náucrato",
+"a": "Tomás Rebord",
+"s": "l",
+"c": [
+"poner Depredador en castellano.Recrear el pasado con herramientas del presente sólo me ratificaba el abismo que existía con quien había sido alguna vez.",
+"lo único que tenemos para dar y lo único que podemos pedir."
+]
+},
+{
+"t": "¿Sueñan los androides con ovejas eléctricas?",
+"a": "Philip K. Dick",
+"s": "l",
+"c": [
+"Silencio. Rebotaba en los muebles y las paredes; caía sobre él con una potencia terrible, total, como si lo produjera un enorme molino. Emergía del suelo, atravesaba la andrajosa alfombra gris que cubría la estancia de uno a otro extremo. Supuraba de los rotos o semirrotos electrodomésticos de la cocina, máquinas muertas que no habían trabajado en todo el tiempo en que Isidore había vivido allí. Rezumaba de la inútil lámpara de pie del salón, se mezclaba con el que descendía vacío y mudo de ese techo salpicado de cagadas de mosca. Conseguía emerger de todos los objetos en su campo de visión, como si él —el silencio— pudiera sustituir a todas las cosas tangibles. De esa forma no sólo agredía sus oídos, sino también sus ojos; mientras contemplaba el aparato de televisión inerte experimentó el silencio como algo visible y, a su manera, vivo. ¡Vivo! Acostumbraba a sentir su austera proximidad; y cuando esta llegaba, explotaba sin sutileza, evidentemente incapaz de detenerse. El silencio del mundo no podía refrenar su codicia. No por más tiempo. No cuando casi había ganado.",
+"el don empático elimina la distancia entre cazador y víctima, entre triunfadores y derrotados."
+]
+},
+{
+"t": "Dune",
+"a": "Frank Herbert",
+"s": "l",
+"c": [
+"más de lo que pagaban los Harkonnen.",
+"efectivos de los Atreides adiestrados por Hawat y vestidos",
+"El proceso de ahogar a un hacedor era el mayor secreto de los Fremen, puesto que la unión del agua y del hacedor producía el Agua de Vida, el veneno que solo una Reverenda Madre podía transformar.",
+"«No debo tener miedo. El miedo mata la mente. El miedo es la pequeña muerte que conduce a la destrucción total. Afrontaré mi miedo. Permitiré que pase sobre mí y a través de mí. Y cuando haya pasado, giraré mi ojo interior para escrutar su camino. Allá donde haya pasado el miedo ya no habrá nada. Sólo estaré yo».",
+"Saber era una barrera que impedía aprender.",
+"—Dejad que todas las aguas de Dune fluyan en la arena. Nunca podrán igualar a mis lágrimas.",
+"que-no-era-la-suya."
+]
+},
+{
+"t": "El mesías de Dune",
+"a": "Frank Herbert",
+"s": "l",
+"c": [
+"No conoceré el miedo. El miedo mata la mente. El miedo es la pequeña muerte que conduce a la destrucción total Afrontaré mi miedo..."
+]
+},
+{
+"t": "Bhagavad Gita",
+"a": "Anónimo",
+"s": "l",
+"c": [
+"59. Los placeres de los sentidos, mas no así los deseos, desaparecen del alma austera. E incluso los deseos desaparecen cuando el alma ha contemplado lo Supremo.",
+"55. Cuando un hombre abandona todos los deseos que afluyen a su corazón, y por la gracia halla el gozo de Dios, entonces su alma encuentra verdaderamente la paz.",
+"62. Cuando un hombre habita en los placeres de los sentidos, surge en él la atracción por estos. De la atracción surge el deseo, el ansia de posesión, y esta conduce a la pasión, a la ira.",
+"7. Superior se muestra el hombre que, libre de apegos y dotado de una mente que gobierna sus poderes de forma armoniosa, actúa en la vía del karma yoga, la vía de la acción consagrada.",
+"pues el sacrificio es acción sagrada.",
+"15. La acción sagrada aparece descrita en los Vedas, y estos proceden de lo eterno, por lo cual lo eterno se halla siempre presente en un sacrificio.",
+"3. Oh príncipe sin pecado, en este mundo, dos son las sendas de la perfección, como te he indicado con anterioridad: jñana yoga, la vía de la sabiduría de los sankhyas, y karma yoga, la vía de la acción de los yoguis.",
+"27. Todas las formas de acción son llevadas a cabo en el tiempo por la interacción de las fuerzas de la naturaleza[49], mas el hombre perdido en ilusiones egoístas piensa que es él quien actúa.",
+"37. El deseo ávido y la ira, nacidas de la pasión, el mayor de los males, suma de la destrucción; tal es el enemigo del alma. 38. Todo se ve nublado por el deseo; como el fuego por el humo, como un espejo por el polvo, como un feto por su envoltorio."
+]
+},
+{
+"t": "El Kybalión",
+"a": "Tres Iniciados",
+"s": "l",
+"c": [
+"todo el mundo fenomenal o universo es una creación mental del TODO en cuya mente vivimos, nos movemos y tenemos nuestro ser.",
+"hay siempre una cierta correspondencia entre las leyes y los fenómenos de los varios estados del ser y de la vida,"
+]
+},
+{
+"t": "Diez días que estremecieron al mundo",
+"a": "John Reed",
+"s": "l",
+"c": [
+"Rusia, que había salvado de un salto la distancia entre el medioevo y el siglo XX, ofrecía al mundo asombrado dos revoluciones —política y social— en mortal combate.",
+"Toda Rusia aprendía a leer y efectivamente leía libros de política, economía e historia, leía porque la gente quería saber…",
+"Tenían los rostros demacrados; a través de los agujeros de la ropa azuleaban las carnes. Y la primera pregunta fue: «¿Han traído algo para leer?».",
+"En la mañana del 31 (18) de octubre[32] apareció en Rabochi Put el primer fragmento de la Carta a los camaradas[11a], de Lenin, una de las piezas de propaganda política más audaz que ha conocido el mundo. En ella Lenin presenta serios argumentos a favor de la insurrección y analiza en detalle todas las objeciones de Kámenev y Riazánov:",
+"A eso respondo que si Europa continúa gobernada por la burguesía imperialista, la Rusia revolucionaria perecerá inevitablemente… Una de dos: ¡o la revolución rusa origina un movimiento revolucionario en Europa o las potencias europeas estrangularán la revolución rusa!».",
+"Lenin apareció por un momento y respondió a las acusaciones de los socialistas-revolucionarios: Nos incriminan que les hemos robado el programa agrario… Bien, si es así, podemos expresarles nuestra gratitud. Con eso tienen bastante…».",
+"A las dos semanas el general Kaledin recibió a una delegación de sus tropas. «¿Promete usted —preguntaron los delegados— repartir las haciendas de los terratenientes entre los trabajadores cosacos?». «Solamente pasando por encima de mi cadáver» —respondió Kaledin. Al cabo de un mes, viendo que su Ejército se evaporaba, Kaledin se pegó un tiro. El movimiento cosaco dejó de existir…",
+"todo dependía precisamente de los campesinos. Aunque los campesinos estaban políticamente poco desarrollados, tenían sus propias ideas y, además, constituían más del 80% de la población de Rusia."
+]
+},
+{
+"t": "Pedro Páramo",
+"a": "Juan Rulfo",
+"s": "l",
+"c": [
+"Cada suspiro es como un sorbo de vida del que uno se deshace."
+]
+},
+{
+"t": "Crónica de una muerte anunciada",
+"a": "Gabriel García Márquez",
+"s": "l",
+"c": [
+"a todos les comentó de un modo casual que era un día muy hermoso. Nadie estaba seguro de si se refería al estado del tiempo.",
+"Podía haber sido verdad, pero lo mismo hubiera contestado cualquier otra cosa, pues tenía una manera de hablar que más bien le servía para ocultar que para decir.",
+"—También el amor se aprende."
+]
+},
+{
+"t": "La invención de Morel",
+"a": "Adolfo Bioy Casares",
+"s": "l",
+"c": [
+"Asno de Oro, de los siete viajes de Simbad o",
+"En español, son infrecuentes y aun rarísimas las obras de imaginación razonada.",
+"(Creo que perdemos la inmortalidad porque la resistencia a la muerte no ha evolucionado; sus perfeccionamientos insisten en la primera idea, rudimentaria: retener vivo todo el cuerpo. Sólo habría que buscar la conservación de lo que interesa a la conciencia.)",
+"Lloré durante el sueño y me desperté con una inconsolable desesperanza porque Faustine no estaba y con llorado consuelo porque nos habíamos querido sin disimulo."
+]
+},
+{
+"t": "El extraño caso del Dr. Jekyll y Mr. Hyde",
+"a": "Robert Louis Stevenson",
+"s": "l",
+"c": [
+"era agradable quedarse todavía un rato con ese hombre discreto y tranquilo, casi para hacer práctica de soledad y fortalecer el espíritu de su rico silencio, después de la fatigosa tensión de la alegría."
+]
+},
+{
+"t": "El lugar",
+"a": "Mario Levrero",
+"s": "l",
+"c": [
+"Sí, ahora veo que siempre me moví entre extraños, sin amarlos; y que yo mismo soy un extraño para mí. Tan ajeno como esta ciudad, como esta casa, como aquella otra ciudad y sus selvas y túneles. El extraño soy yo."
+]
+}
+]
