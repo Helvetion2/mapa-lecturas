@@ -4,8 +4,8 @@ const css=`
 #v-home h1{margin:0;font-size:40px;line-height:1.05}#v-home p{margin:0;color:var(--soft)}
 #v-citas{overflow-y:auto;background:light-dark(#eef6f8,#0b1d25);padding:16px max(16px,3vw) 40px}
 #v-citas .barra-c{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1200px;margin:0 auto 8px}
-#v-citas input,#v-citas select{height:44px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;max-width:100%}
-#v-citas input{flex:1 1 180px}#v-citas select{flex:0 1 280px}
+#v-citas .barra-c input,#v-citas .barra-c select{height:44px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;max-width:100%}
+#v-citas .barra-c input{flex:1 1 180px}#v-citas .barra-c select{flex:0 1 280px}
 .barra-c button,#avisoc button,#ed button{min-height:44px;border:1px solid var(--soft);border-radius:8px;background:none;color:inherit;padding:0 14px;font:inherit;font-weight:600}
 .barra-c button[aria-pressed=true],#ed [type=submit]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #total{max-width:1200px;margin:0 auto 14px;color:var(--soft);font-size:14px}
@@ -14,19 +14,25 @@ const css=`
 #muro.lista{columns:260px;column-gap:22px;max-width:1200px;margin:0 auto}
 .nota{break-inside:avoid;margin:0 0 22px;padding:20px 16px 12px;color:#1d2226;background:var(--p);box-shadow:0 1px 1px #0002,0 8px 16px -8px #0007;transform:rotate(var(--r));position:relative}
 .libre .nota{position:absolute;width:270px;margin:0}
+#v-citas .tabs{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.nota .estrella{font-size:20px;line-height:1;color:#6b5a00}
+.nota div button.estrella{padding:0 8px}
+.lista .nota div.hueco:empty{display:none}.nota div.hueco{height:36px;align-items:center}
+.nota div select{min-height:36px;border:0;background:#0000000d;border-radius:6px;padding:0 6px;color:#1d2226;font:inherit;font-size:13px;margin-right:auto;height:36px}
+.nota div select option{color:#1d2226;background:#fff}
 .nota .cinta{position:absolute;top:-9px;left:calc(50% - 40px);width:80px;height:22px;background:#ffffff90;box-shadow:0 1px 2px #0002}
 .edita .libre .nota{cursor:grab;user-select:none;-webkit-user-select:none}
 .edita .libre .cinta{touch-action:none;height:34px;top:-14px}
 .nota.arrastra{cursor:grabbing;box-shadow:0 18px 30px -10px #0009}
 .nota blockquote{margin:0 0 12px;font:400 17px/1.45 Kalam,cursive;overflow-wrap:anywhere}
 .nota p{margin:0;font-size:13px;line-height:1.35}.nota p b{display:block}
-.nota div{display:flex;justify-content:flex-end;gap:4px;margin-top:6px}
+.nota div{display:flex;justify-content:flex-end;gap:4px;min-width:0;margin-top:6px}
 .nota div button{min-height:36px;border:0;background:#0000000d;border-radius:6px;padding:0 10px;color:inherit;font:inherit;font-size:13px;cursor:pointer}
 #avisoc{position:fixed;left:16px;bottom:16px;z-index:5;display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:4px 14px;min-height:52px;max-width:calc(100% - 32px)}
 #ed textarea{width:100%;min-height:200px;font:400 17px/1.45 Kalam,cursive;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:8px;padding:10px}`;
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap">`);
 const $=i=>document.getElementById(i),v=$('v-citas');
-v.innerHTML=`<div class="barra-c"><button data-s="l" aria-pressed="true">Libros</button><button data-s="e" aria-pressed="false">Estudio</button>
+v.innerHTML=`<div class="barra-c"><div class="tabs" role="group" aria-label="Pestañas de citas"><button data-s="f" aria-pressed="false">★ Favoritos</button><button data-s="l" aria-pressed="true">Libros</button><button data-s="c" aria-pressed="false">Ciencias</button><button data-s="h" aria-pressed="false">Historia</button></div>
 <select id="libro" aria-label="Elegir libro"></select><input id="q" type="search" placeholder="Buscar en las citas" aria-label="Buscar en las citas">
 <button id="papelera" hidden></button><button id="ordenar" hidden>Reordenar</button><button id="modoc" hidden></button></div>
 <p id="total" role="status">Cargando las citas…</p><div id="lienzo"><div id="muro"></div></div>
@@ -92,6 +98,11 @@ async function sincronizar(){
 }
 
 // ---- pantalla ----
+const cat=c=>E[c.id]?.m??(c.s==='e'?'c':'');
+const enTab=(c,t=sec)=>t==='l'||(t==='f'?!!E[c.id]?.f:cat(c)===t);
+// las posiciones guardadas antes (x, y) eran de Libros o de Estudio, hoy Ciencias
+const heredada=c=>sec===(c.s==='e'?'c':'l');
+const pos=(c,k)=>E[c.id]?.[k+'_'+sec]??(heredada(c)?E[c.id]?.[k]:null);
 let D=[],T=[],sec='l',verBorradas=false,arrastre=null,ultimo=null,esc=1,resumen='Cargando las citas…';
 const total=()=>$('total').textContent=resumen+(puede()&&estado?' · '+estado:'');
 const filtrando=()=>verBorradas||$('q').value.trim()!==''||$('libro').value!=='';
@@ -100,29 +111,33 @@ function nota(c){
   a.style.setProperty('--p',COL[c.b%COL.length]);a.style.setProperty('--r',[-1.2,.8,-.4,1.3,0][c.i%5]+'deg');
   p.append(crear('b',c.t),document.createTextNode(c.a));
   a.append(crear('span','','cinta'),crear('blockquote',s.c||c.c),p);
-  if(puede()){const d=crear('div');for(const [k,t] of s.d?[['volver','Restaurar']]:[['editar','Editar'],['borrar','Borrar']]){const b=crear('button',t);b.dataset.a=k;d.append(b)}a.append(d)}
+  const fav=!!s.f;
+  if(puede()){const d=crear('div');if(!s.d){const f=crear('button',fav?'★':'☆','estrella');f.dataset.a='fav';f.setAttribute('aria-pressed',fav);f.setAttribute('aria-label',fav?'Quitar de favoritos':'Marcar como favorita');d.append(f);const m=crear('select');m.setAttribute('aria-label','Mover a otra pestaña');
+    m.append(new Option('Mover','-'),...[['c','Ciencias'],['h','Historia'],['','Solo en Libros']].filter(([k])=>k!==cat(c)).map(([k,t])=>new Option(t,k)));d.append(m)}for(const [k,t] of s.d?[['volver','Restaurar']]:[['editar','Editar'],['borrar','Borrar']]){const b=crear('button',t);b.dataset.a=k;d.append(b)}a.append(d)}
+  else{const d=crear('div','','hueco');if(fav){const e=crear('span','★','estrella');e.title='Favorita';d.append(e)}a.append(d)} // mismo alto que con botones
   return a;
 }
 function pintar(){
   if(!T.length||v.hidden)return;
   v.classList.toggle('edita',puede());
   const q=plano($('q').value.trim()),l=$('libro').value,libre=!filtrando(),muro=$('muro');
-  const todas=T.filter(c=>c.s===sec);
+  const todas=T.filter(c=>enTab(c)).sort((a,b)=>(a.s==='e')-(b.s==='e'));
+  libros(todas);
   const r=todas.filter(c=>!!E[c.id]?.d===verBorradas&&(l===''||c.t===l)&&(!q||plano((E[c.id]?.c||c.c)+' '+c.t+' '+c.a).includes(q)));
   muro.className=libre?'libre':'lista';
   const lista=libre?todas.filter(c=>!E[c.id]?.d):r,els=lista.map(nota);muro.replaceChildren(...els);
   if(libre){
     const alto=[14,14,14,14];
-    els.forEach((a,i)=>{const s=E[lista[i].id]||{},col=alto.indexOf(Math.min(...alto));
-      a.style.left=(s.x??15+col*300)+'px';a.style.top=(s.y??alto[col])+'px';a.style.zIndex=s.z||0;
+    els.forEach((a,i)=>{const c=lista[i],col=alto.indexOf(Math.min(...alto));
+      a.style.left=(pos(c,'x')??15+col*300)+'px';a.style.top=(pos(c,'y')??alto[col])+'px';a.style.zIndex=E[c.id]?.z||0;
       alto[col]+=a.offsetHeight+24});
     medir();
   }else{muro.style.cssText='';$('lienzo').style.height='';esc=1}
   const n=new Set(r.map(c=>c.t)).size,bor=todas.filter(c=>E[c.id]?.d).length;
-  resumen=r.length?`${r.length} ${r.length>1?'citas':'cita'} ${verBorradas?(r.length>1?'borradas':'borrada'):`de ${n} ${n>1?'textos':'texto'}`}`:'No hay citas para mostrar';
+  resumen=r.length?`${r.length} ${r.length>1?'citas':'cita'} ${verBorradas?(r.length>1?'borradas':'borrada'):`de ${n} ${n>1?'textos':'texto'}`}`:q||l||verBorradas?'No hay citas para mostrar':sec==='f'?'Todavía no hay favoritas. Tocá la estrella de una cita.':sec==='h'?'Todavía no hay citas en Historia. Usá “Mover” en una cita.':'No hay citas para mostrar';
   total();
   $('papelera').hidden=!puede()||(!bor&&!verBorradas);$('papelera').textContent=verBorradas?'Volver al tablero':`Borradas (${bor})`;
-  $('ordenar').hidden=!puede()||!libre||!todas.some(c=>E[c.id]?.x!=null);
+  $('ordenar').hidden=!puede()||!libre||!todas.some(c=>pos(c,'x')!=null);
   $('modoc').hidden=!GH;$('modoc').textContent=clave?'Salir de edición':'Editar';
 }
 function medir(){
@@ -137,7 +152,7 @@ addEventListener('resize',medir);
 // ---- arrastrar ----
 $('muro').addEventListener('pointerdown',e=>{
   const a=e.target.closest('.nota');
-  if(!a||!puede()||filtrando()||e.button||e.target.closest('button'))return;
+  if(!a||!puede()||filtrando()||e.button||e.target.closest('button,select'))return;
   if(e.pointerType==='touch'&&!e.target.classList.contains('cinta'))return; // con el dedo se agarra de la cinta
   e.preventDefault();a.setPointerCapture(e.pointerId);
   arrastre={a,x:e.clientX,y:e.clientY,l:a.offsetLeft,t:a.offsetTop,movio:false};a.classList.add('arrastra');a.style.zIndex=2e9;
@@ -149,7 +164,7 @@ $('muro').addEventListener('pointermove',e=>{
 });
 let frente=1.9e9;
 const soltar=()=>{const g=arrastre;if(!g)return;arrastre=null;g.a.classList.remove('arrastra');
-  if(g.movio)cambiar(g.a.dataset.id,{x:Math.round(g.a.offsetLeft),y:Math.round(g.a.offsetTop),z:Math.floor(Date.now()/1000)-1.7e9});
+  if(g.movio)cambiar(g.a.dataset.id,{['x_'+sec]:Math.round(g.a.offsetLeft),['y_'+sec]:Math.round(g.a.offsetTop),z:Math.floor(Date.now()/1000)-1.7e9});
   if(g.movio)pintar();else g.a.style.zIndex=++frente}; // un toque trae el post-it al frente
 $('muro').addEventListener('pointerup',soltar);$('muro').addEventListener('pointercancel',soltar);
 
@@ -159,26 +174,32 @@ function avisar(t,f){ultimo=f;const a=$('avisoc');a.firstElementChild.textConten
 $('deshacerc').onclick=()=>{$('avisoc').hidden=true;ultimo?.();pintar()};
 v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.a){const id=b.closest('.nota').dataset.id,c=T.find(x=>x.id===id);
-    if(b.dataset.a==='borrar'){cambiar(id,{d:true});avisar('Cita borrada',()=>cambiar(id,{d:false}));pintar()}
+    if(b.dataset.a==='fav'){const f=!E[id]?.f;cambiar(id,{f});if(!f&&sec==='f')avisar('Quitada de favoritos',()=>cambiar(id,{f:true}));pintar()}
+    else if(b.dataset.a==='borrar'){cambiar(id,{d:true});avisar('Cita borrada',()=>cambiar(id,{d:false}));pintar()}
     else if(b.dataset.a==='volver'){cambiar(id,{d:false});pintar()}
     else{$('texto').value=E[id]?.c||c.c;$('ed').returnValue='';$('ed').onclose=()=>{const t=$('texto').value.trim();if($('ed').returnValue==='si'&&t){cambiar(id,{c:t});pintar()}};$('ed').showModal()}}
-  else if(b.dataset.s){sec=b.dataset.s;verBorradas=false;for(const x of v.querySelectorAll('[data-s]'))x.setAttribute('aria-pressed',x===b);libros();pintar()}
+  else if(b.dataset.s){sec=b.dataset.s;verBorradas=false;for(const x of v.querySelectorAll('[data-s]'))x.setAttribute('aria-pressed',x===b);$('libro').value='';pintar()}
   else if(b.id==='papelera'){verBorradas=!verBorradas;pintar()}
-  else if(b.id==='ordenar'){const antes=T.filter(c=>c.s===sec&&E[c.id]?.x!=null).map(c=>[c.id,{x:E[c.id].x,y:E[c.id].y}]);
-    for(const [id] of antes)cambiar(id,{x:null,y:null,z:0});avisar('Post-its reordenados',()=>antes.forEach(([id,p])=>cambiar(id,p)));pintar()}
+  else if(b.id==='ordenar'){const kx='x_'+sec,ky='y_'+sec;
+    const antes=T.filter(c=>enTab(c)&&pos(c,'x')!=null).map(c=>[c.id,{[kx]:pos(c,'x'),[ky]:pos(c,'y')},{[kx]:null,[ky]:null,...(heredada(c)&&{x:null,y:null})}]);
+    for(const [id,,vacio] of antes)cambiar(id,vacio);avisar('Post-its reordenados',()=>antes.forEach(([id,p])=>cambiar(id,p)));pintar()}
   else if(b.id==='modoc'){if(!clave)$('entrar').click();else if(Object.keys(pend).length){guardar();avisar('Esperá a que diga “Guardado” para salir',null)}else $('salir').click()}
 });
+v.addEventListener('change',e=>{const m=e.target.closest('.nota select');if(!m||m.value==='-')return;
+  const id=m.closest('.nota').dataset.id,antes=cat(T.find(x=>x.id===id)),nom={c:'Ciencias',h:'Historia','':'Libros'}[m.value];
+  cambiar(id,{m:m.value});avisar(m.value?`Movida a ${nom}`:'Quedó solo en Libros',()=>cambiar(id,{m:antes}));pintar()});
 $('libro').onchange=pintar;$('q').oninput=pintar;
 addEventListener('modo',()=>{const c=leerLocal(KC)||'';if(c===clave)return;clave=c;if(!c){pend={};verBorradas=false}sincronizar()});
 addEventListener('beforeunload',e=>{if(puede()&&Object.keys(pend).length)e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)guardar();else if(GH&&T.length&&!ocupado&&!Object.keys(pend).length)sincronizar()});
-function libros(){$('libro').replaceChildren(new Option(sec==='l'?'Todos los libros':'Todos los textos',''),...D.filter(b=>b.s===sec).map(b=>new Option(b.t,b.t)).sort((a,b)=>a.text.localeCompare(b.text,'es')))}
+function libros(todas){const l=$('libro'),antes=l.value,ts=[...new Set(todas.map(c=>c.t))].sort((a,b)=>a.localeCompare(b,'es'));
+  l.replaceChildren(new Option('Todos los libros',''),...ts.map(t=>new Option(t,t)));l.value=ts.includes(antes)?antes:''}
 let cargado=false;
 async function cargar(){
   if(cargado){pintar();return}cargado=true;
   try{const r=await fetch('citas.json');if(!r.ok)throw 0;D=await r.json();
     T=D.flatMap((b,j)=>b.c.map((c,i)=>({c,t:b.t,a:b.a,s:b.s,b:j,i,id:hash(b.t+'|'+c)}))).sort((a,b)=>a.id.localeCompare(b.id));
-    await document.fonts?.load('17px Kalam').catch(()=>{});libros();pintar();sincronizar()}
+    await document.fonts?.load('17px Kalam').catch(()=>{});pintar();sincronizar()}
   catch(e){console.error(e);cargado=false;resumen='No se pudieron cargar las citas. Recargá la página.';total()}
 }
 function pestana(){
