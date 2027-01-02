@@ -32,7 +32,7 @@ const css=`
 #ed textarea{width:100%;min-height:200px;font:400 17px/1.45 Kalam,cursive;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:8px;padding:10px}`;
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap">`);
 const $=i=>document.getElementById(i),v=$('v-citas');
-v.innerHTML=`<div class="barra-c"><div class="tabs" role="group" aria-label="Pestañas de citas"><button data-s="f" aria-pressed="false">★ Favoritos</button><button data-s="l" aria-pressed="true">Libros</button><button data-s="c" aria-pressed="false">Ciencias</button><button data-s="h" aria-pressed="false">Historia</button></div>
+v.innerHTML=`<div class="barra-c"><div class="tabs" role="group" aria-label="Pestañas de citas"><button data-s="f" aria-pressed="false">★ Favoritos</button><button data-s="b" aria-pressed="false">Libros</button><button data-s="c" aria-pressed="false">Ciencias</button><button data-s="h" aria-pressed="false">Historia</button><button data-s="p" aria-pressed="false">Filosofía</button><button data-s="l" aria-pressed="true">Todas</button></div>
 <select id="libro" aria-label="Elegir libro"></select><input id="q" type="search" placeholder="Buscar en las citas" aria-label="Buscar en las citas">
 <button id="papelera" hidden></button><button id="ordenar" hidden>Reordenar</button><button id="modoc" hidden></button></div>
 <p id="total" role="status">Cargando las citas…</p><div id="lienzo"><div id="muro"></div></div>
@@ -98,8 +98,8 @@ async function sincronizar(){
 }
 
 // ---- pantalla ----
-const cat=c=>E[c.id]?.m??(c.s==='e'?'c':'');
-const enTab=(c,t=sec)=>t==='l'||(t==='f'?!!E[c.id]?.f:cat(c)===t);
+const cat=c=>E[c.id]?.m??(c.s==='e'?'c':'-');
+const enTab=(c,t=sec)=>t==='l'||(t==='f'?!!E[c.id]?.f:cat(c)===(t==='b'?'':t));
 // las posiciones guardadas antes (x, y) eran de Libros o de Estudio, hoy Ciencias
 const heredada=c=>sec===(c.s==='e'?'c':'l');
 const pos=(c,k)=>E[c.id]?.[k+'_'+sec]??(heredada(c)?E[c.id]?.[k]:null);
@@ -113,7 +113,7 @@ function nota(c){
   a.append(crear('span','','cinta'),crear('blockquote',s.c||c.c),p);
   const fav=!!s.f;
   if(puede()){const d=crear('div');if(!s.d){const f=crear('button',fav?'★':'☆','estrella');f.dataset.a='fav';f.setAttribute('aria-pressed',fav);f.setAttribute('aria-label',fav?'Quitar de favoritos':'Marcar como favorita');d.append(f);const m=crear('select');m.setAttribute('aria-label','Mover a otra pestaña');
-    m.append(new Option('Mover','-'),...[['c','Ciencias'],['h','Historia'],['','Solo en Libros']].filter(([k])=>k!==cat(c)).map(([k,t])=>new Option(t,k)));d.append(m)}for(const [k,t] of s.d?[['volver','Restaurar']]:[['editar','Editar'],['borrar','Borrar']]){const b=crear('button',t);b.dataset.a=k;d.append(b)}a.append(d)}
+    m.append(new Option('Mover','nada'),...[['','Libros'],['c','Ciencias'],['h','Historia'],['p','Filosofía'],['-','Solo en Todas']].filter(([k])=>k!==cat(c)).map(([k,t])=>new Option(t,k)));d.append(m)}for(const [k,t] of s.d?[['volver','Restaurar']]:[['editar','Editar'],['borrar','Borrar']]){const b=crear('button',t);b.dataset.a=k;d.append(b)}a.append(d)}
   else{const d=crear('div','','hueco');if(fav){const e=crear('span','★','estrella');e.title='Favorita';d.append(e)}a.append(d)} // mismo alto que con botones
   return a;
 }
@@ -134,7 +134,7 @@ function pintar(){
     medir();
   }else{muro.style.cssText='';$('lienzo').style.height='';esc=1}
   const n=new Set(r.map(c=>c.t)).size,bor=todas.filter(c=>E[c.id]?.d).length;
-  resumen=r.length?`${r.length} ${r.length>1?'citas':'cita'} ${verBorradas?(r.length>1?'borradas':'borrada'):`de ${n} ${n>1?'textos':'texto'}`}`:q||l||verBorradas?'No hay citas para mostrar':sec==='f'?'Todavía no hay favoritas. Tocá la estrella de una cita.':sec==='h'?'Todavía no hay citas en Historia. Usá “Mover” en una cita.':'No hay citas para mostrar';
+  resumen=r.length?`${r.length} ${r.length>1?'citas':'cita'} ${verBorradas?(r.length>1?'borradas':'borrada'):`de ${n} ${n>1?'textos':'texto'}`}`:q||l||verBorradas?'No hay citas para mostrar':sec==='f'?'Todavía no hay favoritas. Tocá la estrella de una cita.':'bhp'.includes(sec)?`Todavía no hay citas en ${{b:'Libros',h:'Historia',p:'Filosofía'}[sec]}. Usá “Mover” en una cita.`:'No hay citas para mostrar';
   total();
   $('papelera').hidden=!puede()||(!bor&&!verBorradas);$('papelera').textContent=verBorradas?'Volver al tablero':`Borradas (${bor})`;
   $('ordenar').hidden=!puede()||!libre||!todas.some(c=>pos(c,'x')!=null);
@@ -185,9 +185,9 @@ v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     for(const [id,,vacio] of antes)cambiar(id,vacio);avisar('Post-its reordenados',()=>antes.forEach(([id,p])=>cambiar(id,p)));pintar()}
   else if(b.id==='modoc'){if(!clave)$('entrar').click();else if(Object.keys(pend).length){guardar();avisar('Esperá a que diga “Guardado” para salir',null)}else $('salir').click()}
 });
-v.addEventListener('change',e=>{const m=e.target.closest('.nota select');if(!m||m.value==='-')return;
-  const id=m.closest('.nota').dataset.id,antes=cat(T.find(x=>x.id===id)),nom={c:'Ciencias',h:'Historia','':'Libros'}[m.value];
-  cambiar(id,{m:m.value});avisar(m.value?`Movida a ${nom}`:'Quedó solo en Libros',()=>cambiar(id,{m:antes}));pintar()});
+v.addEventListener('change',e=>{const m=e.target.closest('.nota select');if(!m||m.value==='nada')return;
+  const id=m.closest('.nota').dataset.id,antes=cat(T.find(x=>x.id===id)),nom={'':'Libros',c:'Ciencias',h:'Historia',p:'Filosofía'}[m.value];
+  cambiar(id,{m:m.value});avisar(nom?`Movida a ${nom}`:'Quedó solo en Todas',()=>cambiar(id,{m:antes}));pintar()});
 $('libro').onchange=pintar;$('q').oninput=pintar;
 addEventListener('modo',()=>{const c=leerLocal(KC)||'';if(c===clave)return;clave=c;if(!c){pend={};verBorradas=false}sincronizar()});
 addEventListener('beforeunload',e=>{if(puede()&&Object.keys(pend).length)e.preventDefault()});
